@@ -1,0 +1,5 @@
+TestCaseID,ScenarioType,SectionName,ProductName,ExpectedDiscountMin,MaxLimit,ExpectedOutcome
+TC_42,Positive,Hot Sellers,"Apollo Pharmacy Charcoal Soft Toothbrush (Slim), Pack of 2",,,"Image, title, pack size, rating, ETA, MRP, sale price, and % off all display"
+TC_43,Positive,Minimum 50 Percent Off,"Loreal Paris Hyaluron Pure 72H Purifying Shampoo, 650 ml",50,,Selling price accurately reflects at least a 50% discount from the MRP
+TC_48,Negative_Boundary,Hot Sellers,Loreal Total Repair Serum,,10,Quantity remains at the maximum when + is clicked again
+TC_49,Positive,Hot Sellers,Loreal Total Repair Serum,,,Redirects to the full Product Description Page (PDP) for that item

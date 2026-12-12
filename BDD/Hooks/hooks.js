@@ -1,0 +1,88 @@
+const { Before, After, Status, setDefaultTimeout } = require('@cucumber/cucumber');
+const { chromium } = require('playwright');
+const fs = require('fs');
+const path = require('path');
+const {
+  VIDEOS_DIR,
+  ensureDir,
+  captureScreenshot,
+  saveScenarioVideo,
+} = require('../../utils/mediaHelper');
+
+setDefaultTimeout(60000);
+
+function buildScenarioLabel(scenario) {
+  const tags = (scenario?.pickle?.tags || [])
+    .map((t) => t.name.replace(/^@/, ''))
+    .filter((name) => /^TC_\d+/i.test(name));
+  const tcPrefix = tags.length > 0 ? tags.join('_') : 'Scenario';
+  const scenarioName = scenario?.pickle?.name || 'Unnamed';
+  return `${tcPrefix}_${scenarioName}`;
+}
+
+Before(async function (scenario) {
+  ensureDir(VIDEOS_DIR);
+
+  const tags = (scenario?.pickle?.tags || []).map((tag) => tag.name);
+  const requiresAuthentication = tags.includes('@Authenticated');
+  const storageStatePath = process.env.APOLLO_STORAGE_STATE
+    ? path.resolve(process.cwd(), process.env.APOLLO_STORAGE_STATE)
+    : null;
+  if (requiresAuthentication && (!storageStatePath || !fs.existsSync(storageStatePath))) {
+    await this.attach(
+      'Skipped: this scenario requires a logged-in Apollo account. Set APOLLO_STORAGE_STATE to a valid Playwright storage-state JSON file.',
+      'text/plain'
+    );
+    return 'skipped';
+  }
+
+  this.scenarioLabel = buildScenarioLabel(scenario);
+  this.scenarioTestCaseTags = (scenario?.pickle?.tags || [])
+    .map((t) => t.name.replace(/^@/, ''))
+    .filter((name) => /^TC_\d+/i.test(name));
+
+  this.browser = await chromium.launch({ headless: false });
+  this.context = await this.browser.newContext({
+    permissions: ['geolocation'],
+    geolocation: { latitude: 18.5204, longitude: 73.8567 },
+    viewport: { width: 1280, height: 800 },
+    ...(requiresAuthentication ? { storageState: storageStatePath } : {}),
+    recordVideo: {
+      dir: VIDEOS_DIR,
+      size: { width: 1280, height: 720 },
+    },
+  });
+  this.page = await this.context.newPage();
+});
+
+After({ timeout: 180000 }, async function (scenario) {
+  const rawStatus = scenario?.result?.status || 'UNKNOWN';
+  const statusLabel = rawStatus === Status.PASSED ? 'PASS' : rawStatus === Status.FAILED ? 'FAIL' : String(rawStatus);
+  const label = this.scenarioLabel || buildScenarioLabel(scenario);
+
+  let video = null;
+  try {
+    if (this.page && !this.page.isClosed()) {
+      video = this.page.video();
+
+      if (rawStatus !== Status.PASSED) {
+        const failureShot = await captureScreenshot(this.page, `${label}_FAILED`, { fullPage: false });
+        if (failureShot && failureShot.buffer) {
+          await this.attach(failureShot.buffer, 'image/png');
+        }
+      }
+
+      await this.page.close();
+    }
+  } finally {
+    if (this.context) {
+      await this.context.close();
+    }
+    if (video) {
+      await saveScenarioVideo(video, label, statusLabel).catch(() => null);
+    }
+    if (this.browser) {
+      await this.browser.close();
+    }
+  }
+});

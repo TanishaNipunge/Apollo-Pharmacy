@@ -1,0 +1,14 @@
+{
+  "caseInsensitiveTest": {
+    "tcId": "TC_15",
+    "uppercaseQuery": "AVEENO",
+    "lowercaseQuery": "aveeno",
+    "description": "Verify search bar is case-insensitive"
+  },
+  "trimWhitespaceTest": {
+    "tcId": "TC_16",
+    "rawQuery": "   Volini   ",
+    "expectedTrimmed": "Volini",
+    "description": "Verify search trims leading and trailing blank spaces"
+  }
+}
