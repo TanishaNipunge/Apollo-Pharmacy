@@ -31,7 +31,7 @@ function ensureDir(dirPath) {
  * Captures a PNG screenshot into reports/screenshots/ and returns its path and buffer.
  * @param {import('playwright').Page} page
  * @param {string} name
- * @param {{ fullPage?: boolean }} [options]
+ * @param {{ fullPage?: boolean, overwrite?: boolean }} [options]
  * @returns {Promise<{ filePath: string, buffer: Buffer } | null>}
  */
 async function captureScreenshot(page, name, options = {}) {
@@ -39,8 +39,10 @@ async function captureScreenshot(page, name, options = {}) {
 
   ensureDir(SCREENSHOTS_DIR);
   const safeName = sanitizeFileName(name);
-  const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-  const filePath = path.join(SCREENSHOTS_DIR, `${safeName}_${timestamp}.png`);
+  const fileName = options.overwrite
+    ? `${safeName}.png`
+    : `${safeName}_${new Date().toISOString().replace(/[:.]/g, '-')}.png`;
+  const filePath = path.join(SCREENSHOTS_DIR, fileName);
 
   const buffer = await page.screenshot({
     path: filePath,

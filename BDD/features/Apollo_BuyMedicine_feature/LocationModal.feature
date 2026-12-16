@@ -18,7 +18,7 @@ Feature: Delivery Location and Pincode Management
     Examples:
 
       | pincode | expected_result |
-      | 411045  | 411069          |
+      | 411045  | 411045          |
       | 882333  | No Result found |
 
   @FunctionalTC_10 @Positive

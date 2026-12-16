@@ -3,6 +3,7 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 const {
+  SCREENSHOTS_DIR,
   VIDEOS_DIR,
   ensureDir,
   captureScreenshot,
@@ -21,6 +22,7 @@ function buildScenarioLabel(scenario) {
 }
 
 Before(async function (scenario) {
+  ensureDir(SCREENSHOTS_DIR);
   ensureDir(VIDEOS_DIR);
 
   const tags = (scenario?.pickle?.tags || []).map((tag) => tag.name);
@@ -65,8 +67,11 @@ After({ timeout: 180000 }, async function (scenario) {
     if (this.page && !this.page.isClosed()) {
       video = this.page.video();
 
-      if (rawStatus !== Status.PASSED) {
-        const failureShot = await captureScreenshot(this.page, `${label}_FAILED`, { fullPage: false });
+      if (rawStatus === Status.FAILED) {
+        const failureShot = await captureScreenshot(this.page, `${label}_FAILED`, {
+          fullPage: true,
+          overwrite: true,
+        }).catch(() => null);
         if (failureShot && failureShot.buffer) {
           await this.attach(failureShot.buffer, 'image/png');
         }
