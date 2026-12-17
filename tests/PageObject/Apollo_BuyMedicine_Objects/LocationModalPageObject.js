@@ -22,6 +22,7 @@ class LocationModalPageObject extends BaseClass {
     // Search input box inside the side panel
     this.pincodeInput = this.page
       .locator('input[placeholder*="pincode" i], input[placeholder*="locality" i], input[placeholder*="society" i], input[placeholder*="location" i], input[placeholder*="area" i]')
+      .filter({ visible: true })
       .first();
 
     // Error message inside the side panel
@@ -44,7 +45,7 @@ class LocationModalPageObject extends BaseClass {
       .filter({ visible: true })
       .first();
     this.refreshPincodeInput = page
-      .locator('input:not([placeholder*="medicine" i]):not([placeholder*="product" i])')
+      .locator('input[placeholder*="pincode" i], input[placeholder*="locality" i], input[placeholder*="society" i], input[placeholder*="location" i], input[placeholder*="area" i]')
       .filter({ visible: true })
       .first();
     this.firstLocationSuggestion = (pincode) =>

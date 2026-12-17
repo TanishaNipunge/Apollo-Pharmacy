@@ -1,0 +1,16 @@
+[
+  {
+    "Row_ID": "ROW_01",
+    "Case_Type": "Non-Leap Year",
+    "LMP_Date": "12-12-2026",
+    "Cycle_Days": 28,
+    "Expected_Due_Date": "September 20, 2027"
+  },
+  {
+    "Row_ID": "ROW_02",
+    "Case_Type": "Leap Year",
+    "LMP_Date": "12-12-2027",
+    "Cycle_Days": 28,
+    "Expected_Due_Date": "September 19, 2028"
+  }
+]

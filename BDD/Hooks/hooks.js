@@ -1,8 +1,9 @@
-const { Before, After, Status, setDefaultTimeout } = require('@cucumber/cucumber');
-const { chromium } = require('playwright');
+const { BeforeAll, AfterAll, Before, After, Status, setDefaultTimeout } = require('@cucumber/cucumber');
 const fs = require('fs');
 const path = require('path');
+const { getBrowserConfig } = require('../../util/browserConfig');
 const {
+  SCREENSHOTS_DIR,
   VIDEOS_DIR,
   ensureDir,
   captureScreenshot,
@@ -11,16 +12,36 @@ const {
 
 setDefaultTimeout(60000);
 
+const browsersByKey = new Map();
+
+async function getSharedBrowser(requestedBrowser) {
+  const config = getBrowserConfig(requestedBrowser || process.env.BROWSER || 'chrome');
+  const key = config.label.toLowerCase();
+  if (!browsersByKey.has(key)) {
+    const instance = await config.browserType.launch({
+      headless: process.env.HEADLESS === 'true',
+    });
+    browsersByKey.set(key, instance);
+  }
+  return browsersByKey.get(key);
+}
+
 function buildScenarioLabel(scenario) {
   const tags = (scenario?.pickle?.tags || [])
     .map((t) => t.name.replace(/^@/, ''))
-    .filter((name) => /^TC_\d+/i.test(name));
+    .filter((name) => /^(TC|Corp_TC|MomVerse_TC)_?\d+/i.test(name));
   const tcPrefix = tags.length > 0 ? tags.join('_') : 'Scenario';
   const scenarioName = scenario?.pickle?.name || 'Unnamed';
   return `${tcPrefix}_${scenarioName}`;
 }
 
+BeforeAll(async function () {
+  ensureDir(SCREENSHOTS_DIR);
+  ensureDir(VIDEOS_DIR);
+});
+
 Before(async function (scenario) {
+  ensureDir(SCREENSHOTS_DIR);
   ensureDir(VIDEOS_DIR);
 
   const tags = (scenario?.pickle?.tags || []).map((tag) => tag.name);
@@ -39,9 +60,9 @@ Before(async function (scenario) {
   this.scenarioLabel = buildScenarioLabel(scenario);
   this.scenarioTestCaseTags = (scenario?.pickle?.tags || [])
     .map((t) => t.name.replace(/^@/, ''))
-    .filter((name) => /^TC_\d+/i.test(name));
+    .filter((name) => /^(TC|Corp_TC|MomVerse_TC)_?\d+/i.test(name));
 
-  this.browser = await chromium.launch({ headless: false });
+  this.browser = await getSharedBrowser(this.parameters?.browser);
   this.context = await this.browser.newContext({
     permissions: ['geolocation'],
     geolocation: { latitude: 18.5204, longitude: 73.8567 },
@@ -65,24 +86,31 @@ After({ timeout: 180000 }, async function (scenario) {
     if (this.page && !this.page.isClosed()) {
       video = this.page.video();
 
-      if (rawStatus !== Status.PASSED) {
-        const failureShot = await captureScreenshot(this.page, `${label}_FAILED`, { fullPage: false });
+      if (rawStatus === Status.FAILED) {
+        const failureShot = await captureScreenshot(this.page, `${label}_FAILED`, {
+          fullPage: true,
+          overwrite: true,
+        }).catch(() => null);
         if (failureShot && failureShot.buffer) {
           await this.attach(failureShot.buffer, 'image/png');
         }
       }
 
-      await this.page.close();
+      await this.page.close().catch(() => {});
     }
   } finally {
     if (this.context) {
-      await this.context.close();
+      await this.context.close().catch(() => {});
     }
     if (video) {
       await saveScenarioVideo(video, label, statusLabel).catch(() => null);
     }
-    if (this.browser) {
-      await this.browser.close();
-    }
   }
+});
+
+AfterAll(async function () {
+  for (const instance of browsersByKey.values()) {
+    await instance.close().catch(() => {});
+  }
+  browsersByKey.clear();
 });
