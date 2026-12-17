@@ -1,93 +1,68 @@
-const { Before, After, Status, setDefaultTimeout } = require('@cucumber/cucumber');
-const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
-const {
-  SCREENSHOTS_DIR,
-  VIDEOS_DIR,
-  ensureDir,
-  captureScreenshot,
-  saveScenarioVideo,
-} = require('../../utils/mediaHelper');
+const { BeforeAll, AfterAll, Before, After, setDefaultTimeout } = require('@cucumber/cucumber');
+const { getBrowserConfig } = require('../../util/browserConfig');
 
-setDefaultTimeout(60000);
+setDefaultTimeout(60 * 1000);
 
-function buildScenarioLabel(scenario) {
-  const tags = (scenario?.pickle?.tags || [])
-    .map((t) => t.name.replace(/^@/, ''))
-    .filter((name) => /^TC_\d+/i.test(name));
-  const tcPrefix = tags.length > 0 ? tags.join('_') : 'Scenario';
-  const scenarioName = scenario?.pickle?.name || 'Unnamed';
-  return `${tcPrefix}_${scenarioName}`;
+const browserConfig = getBrowserConfig();
+const REPORTS_DIR = path.resolve(process.cwd(), 'reports');
+const SCREENSHOT_DIR = path.join(REPORTS_DIR, 'screenshots');
+const VIDEO_DIR = path.join(REPORTS_DIR, 'videos');
+
+let browser;
+
+function safeFileName(name) {
+  return String(name || 'scenario')
+    .replace(/[^a-z0-9_-]+/gi, '_')
+    .replace(/^_+|_+$/g, '')
+    .slice(0, 60);
 }
 
-Before(async function (scenario) {
-  ensureDir(SCREENSHOTS_DIR);
-  ensureDir(VIDEOS_DIR);
+BeforeAll(async function () {
+  fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
+  fs.mkdirSync(VIDEO_DIR, { recursive: true });
+  console.log(`Running Cucumber scenarios in ${browserConfig.label}.`);
+  browser = await browserConfig.browserType.launch({
+    headless: process.env.HEADLESS === 'true',
+  });
+});
 
-  const tags = (scenario?.pickle?.tags || []).map((tag) => tag.name);
-  const requiresAuthentication = tags.includes('@Authenticated');
-  const storageStatePath = process.env.APOLLO_STORAGE_STATE
-    ? path.resolve(process.cwd(), process.env.APOLLO_STORAGE_STATE)
-    : null;
-  if (requiresAuthentication && (!storageStatePath || !fs.existsSync(storageStatePath))) {
-    await this.attach(
-      'Skipped: this scenario requires a logged-in Apollo account. Set APOLLO_STORAGE_STATE to a valid Playwright storage-state JSON file.',
-      'text/plain'
-    );
-    return 'skipped';
-  }
-
-  this.scenarioLabel = buildScenarioLabel(scenario);
-  this.scenarioTestCaseTags = (scenario?.pickle?.tags || [])
-    .map((t) => t.name.replace(/^@/, ''))
-    .filter((name) => /^TC_\d+/i.test(name));
-
-  this.browser = await chromium.launch({ headless: false });
-  this.context = await this.browser.newContext({
-    permissions: ['geolocation'],
-    geolocation: { latitude: 18.5204, longitude: 73.8567 },
-    viewport: { width: 1280, height: 800 },
-    ...(requiresAuthentication ? { storageState: storageStatePath } : {}),
-    recordVideo: {
-      dir: VIDEOS_DIR,
-      size: { width: 1280, height: 720 },
-    },
+Before(async function () {
+  this.browser = browser;
+  this.context = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    recordVideo: { dir: VIDEO_DIR, size: { width: 1280, height: 720 } },
   });
   this.page = await this.context.newPage();
 });
 
-After({ timeout: 180000 }, async function (scenario) {
-  const rawStatus = scenario?.result?.status || 'UNKNOWN';
-  const statusLabel = rawStatus === Status.PASSED ? 'PASS' : rawStatus === Status.FAILED ? 'FAIL' : String(rawStatus);
-  const label = this.scenarioLabel || buildScenarioLabel(scenario);
+After(async function (scenario) {
+  const fileTag = `${safeFileName(scenario.pickle?.name)}_${Date.now()}`;
+  const video = this.page?.video();
 
-  let video = null;
-  try {
-    if (this.page && !this.page.isClosed()) {
-      video = this.page.video();
-
-      if (rawStatus === Status.FAILED) {
-        const failureShot = await captureScreenshot(this.page, `${label}_FAILED`, {
-          fullPage: true,
-          overwrite: true,
-        }).catch(() => null);
-        if (failureShot && failureShot.buffer) {
-          await this.attach(failureShot.buffer, 'image/png');
-        }
-      }
-
-      await this.page.close();
-    }
-  } finally {
-    if (this.context) {
-      await this.context.close();
-    }
-    if (video) {
-      await saveScenarioVideo(video, label, statusLabel).catch(() => null);
-    }
-    if (this.browser) {
-      await this.browser.close();
+  if (this.page && scenario.result?.status === 'FAILED') {
+    const screenshotPath = path.join(SCREENSHOT_DIR, `${fileTag}.png`);
+    const screenshot = await this.page
+      .screenshot({ path: screenshotPath, fullPage: true })
+      .catch(() => null);
+    if (screenshot) {
+      await this.attach(screenshot, 'image/png');
     }
   }
+
+  await this.page?.close().catch(() => { });
+  await this.context?.close().catch(() => { });
+
+  if (video) {
+    const tempVideoPath = await video.path().catch(() => null);
+    if (tempVideoPath && fs.existsSync(tempVideoPath)) {
+      const namedVideoPath = path.join(VIDEO_DIR, `${fileTag}.webm`);
+      fs.renameSync(tempVideoPath, namedVideoPath);
+    }
+  }
+});
+
+AfterAll(async function () {
+  await browser?.close().catch(() => { });
 });

@@ -1,0 +1,26 @@
+[
+  {
+    "Row_ID": "ROW_01",
+    "Company_Search": "tata",
+    "Company_Option": "TCS/Tata Consultancy Services",
+    "Emp_ID": "EMP12345",
+    "Expected_Button": "Enabled",
+    "Expected_Error": "Invalid Emp/Rtd ID"
+  },
+  {
+    "Row_ID": "ROW_02",
+    "Company_Search": "tata",
+    "Company_Option": "TCS/Tata Consultancy Services",
+    "Emp_ID": "TATA999",
+    "Expected_Button": "Enabled",
+    "Expected_Error": "Invalid Emp/Rtd ID"
+  },
+  {
+    "Row_ID": "ROW_03",
+    "Company_Search": "tata",
+    "Company_Option": "TCS/Tata Consultancy Services",
+    "Emp_ID": "",
+    "Expected_Button": "Disabled",
+    "Expected_Error": "None"
+  }
+]
