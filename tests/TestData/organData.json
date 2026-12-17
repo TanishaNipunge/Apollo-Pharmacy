@@ -1,0 +1,19 @@
+
+[
+    {
+        "organ": "Thyroid",
+        "expectedSlug": "thyroid"
+    },
+    {
+        "organ": "Kidney",
+        "expectedSlug": "kidney"
+    },
+    {
+        "organ": "Liver",
+        "expectedSlug": "liver"
+    },
+    {
+        "organ": "Heart",
+        "expectedSlug": "heart"
+    }
+]

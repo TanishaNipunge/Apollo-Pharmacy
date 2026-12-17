@@ -1,0 +1,27 @@
+{
+    "routes": {
+        "puneLabTests": "/lab-tests-city/pune",
+        "topBookedListing": "/test-listing/top-booked-tests",
+        "cbcPuneDetails": "/lab-tests/complete-blood-count-cbc-c-pune",
+        "invalidTest": "/lab-tests/invalid-blood-test-000-c-pune"
+    },
+    "sectionHeading": "Top Booked Tests (44)",
+    "expectedTotalCount": 44,
+    "cards": [
+        "CBC",
+        "HbA1c"
+    ],
+    "cbcSpecs": {
+        "Sample": "BLOOD",
+        "Gender": "Both",
+        "Age": "7+",
+        "Prep": "None",
+        "TAT": "10 hrs",
+        "Price": "₹369"
+    },
+    "cartItem": {
+        "name": "FBS",
+        "price": "₹99"
+    },
+    "nonServiceablePincode": "682555"
+}
