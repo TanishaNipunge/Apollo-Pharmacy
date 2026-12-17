@@ -62,7 +62,7 @@ if (rerunLocations.length) {
   }
 }
 
-const reportResult = spawnSync(process.execPath, [path.join(reportsDir, 'generateReport.js')], {
+const reportResult = spawnSync(process.execPath, [path.join(root, 'generateReport.js')], {
   cwd: root,
   env: process.env,
   stdio: 'inherit',

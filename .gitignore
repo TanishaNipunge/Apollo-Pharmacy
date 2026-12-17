@@ -1,4 +1,3 @@
-
 # Playwright
 node_modules/
 /test-results/
@@ -6,11 +5,14 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
-/reports/
+
+# Reports & Artifacts
+reports/
 /screenshots/
 /videos/
-/reports/
-/node_modules/
-/test-results/
-/playwright-report/
-/debug.log/
+allure-results/
+allure-report/
+
+# Environment & Logs
+.env
+debug.log

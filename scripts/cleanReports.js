@@ -29,6 +29,5 @@ for (const dirName of [
 
 for (const dirName of ['screenshots', 'videos']) {
   const dir = path.join(reportsDir, dirName);
-  fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
 }
