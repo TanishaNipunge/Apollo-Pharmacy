@@ -1,0 +1,26 @@
+[
+  {
+    "Row_ID": "ROW_01",
+    "Email_Input": "akashlilindkfjju@gail.com",
+    "Expected_Button": "Enabled",
+    "Expected_Error": "There are no corporate benefits attached with this email ID. Try with your Employee ID or reach out to us at helpdesk@apollo247.org"
+  },
+  {
+    "Row_ID": "ROW_02",
+    "Email_Input": "demo.user@yahoo.com",
+    "Expected_Button": "Enabled",
+    "Expected_Error": "There are no corporate benefits attached with this email ID. Try with your Employee ID or reach out to us at helpdesk@apollo247.org"
+  },
+  {
+    "Row_ID": "ROW_03",
+    "Email_Input": "72674878327738",
+    "Expected_Button": "Disabled",
+    "Expected_Error": "None"
+  },
+  {
+    "Row_ID": "ROW_04",
+    "Email_Input": "",
+    "Expected_Button": "Disabled",
+    "Expected_Error": "None"
+  }
+]

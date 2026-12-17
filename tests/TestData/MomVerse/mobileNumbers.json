@@ -1,0 +1,27 @@
+[
+  {
+    "testCaseId": "TC_06",
+    "mobileNumber": "abc12345",
+    "expectedValue": "12345"
+  },
+  {
+    "testCaseId": "TC_07",
+    "mobileNumber": "98765-43210",
+    "expectedValue": "9876543210"
+  },
+  {
+    "testCaseId": "TC_07",
+    "mobileNumber": "98765@4321",
+    "expectedValue": "987654321"
+  },
+  {
+    "testCaseId": "TC_07",
+    "mobileNumber": "98765 43210",
+    "expectedValue": "9876543210"
+  },
+  {
+    "testCaseId": "TC_08",
+    "mobileNumber": "987654321012345",
+    "expectedValue": "9876543210"
+  }
+]

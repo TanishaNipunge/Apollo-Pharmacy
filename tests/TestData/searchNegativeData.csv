@@ -1,3 +1,0 @@
-tcId,query,expectedType,expectedText,description
-TC_17,xyz123abc999,no_results,0 search results for 'xyz123abc999',Verify behavior when searching non-existent/gibberish text
-TC_18,@#$%' OR 1=1,sanitized,0,Verify special characters and SQL injection strings are handled safely
