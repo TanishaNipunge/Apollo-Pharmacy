@@ -1,0 +1,16 @@
+ [ {
+    "search_input": "Dentist",
+    "expected_result": "Dentist",
+    "expected_status": "positive"
+  },
+  {
+    "search_input": "Gynecologist",
+    "expected_result": "Gynecologist",
+    "expected_status": "positive"
+  },
+  {
+    "search_input": "qwerty999",
+    "expected_result": "No result found",
+    "expected_status": "negative"
+  }
+]
