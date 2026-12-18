@@ -8,23 +8,38 @@ class LabTestsActions {
         this.labTestsPage = new LabTestsPage(page);
     }
 
-    // 1. Open Pune Lab Tests page
+    // 1. Open Lab Tests page
     async openPuneLabTests() {
         await this.page.goto(
-            'https://www.apollo247.com/lab-tests-city/pune',
+            'https://www.apollo247.com/lab-tests',
             {
                 waitUntil: 'domcontentloaded',
                 timeout: 60000
             }
         );
 
-        console.log('Pune Lab Tests page opened');
+        console.log('Apollo Lab Tests page opened');
     }
 
     // 2. Verify Vital Organs heading
     async verifyVitalOrgansHeading() {
+        await this.page.waitForLoadState('domcontentloaded').catch(() => {});
+
+        for (let i = 0; i < 10; i++) {
+            const count = await this.labTestsPage.vitalOrgansHeading.count().catch(() => 0);
+            if (count > 0) {
+                await this.labTestsPage.vitalOrgansHeading.scrollIntoViewIfNeeded().catch(() => {});
+                if (await this.labTestsPage.vitalOrgansHeading.isVisible().catch(() => false)) {
+                    return true;
+                }
+            }
+            await this.page.evaluate(() => window.scrollBy(0, 600)).catch(() => {});
+            await this.page.waitForTimeout(500);
+        }
+
         await this.labTestsPage.vitalOrgansHeading.waitFor({
-            state: 'visible'
+            state: 'visible',
+            timeout: 15000
         });
 
         return await this.labTestsPage.vitalOrgansHeading.isVisible();

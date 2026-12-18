@@ -150,13 +150,21 @@ class PopularHealthCheckupPackagesActions {
         try {
             await this.popularPage.listingCards.first().waitFor({
                 state: 'visible',
-                timeout: 30000
+                timeout: 25000
+            });
+            await this.popularPage.sortDropdownButton.waitFor({
+                state: 'visible',
+                timeout: 15000
             });
         } catch {
             await this.gotoWithRetry(url);
             await this.popularPage.listingCards.first().waitFor({
                 state: 'visible',
-                timeout: 30000
+                timeout: 25000
+            });
+            await this.popularPage.sortDropdownButton.waitFor({
+                state: 'visible',
+                timeout: 15000
             });
         }
     }
@@ -184,12 +192,28 @@ class PopularHealthCheckupPackagesActions {
         let optionVisible = false;
 
         for (let attempt = 0; attempt < 2; attempt++) {
-            await this.popularPage.sortDropdownButton.waitFor({
-                state: 'visible',
-                timeout: 15000
+            if (!this.page.url().includes('/test-listing/popular-health-checkup-packages')) {
+                await this.openPopularPackagesListing();
+            }
+            const btnReady = await this.popularPage.sortDropdownButton
+                .waitFor({ state: 'visible', timeout: 12000 })
+                .then(() => true)
+                .catch(() => false);
+
+            if (!btnReady) {
+                if (attempt === 0) {
+                    await this.openPopularPackagesListing();
+                    continue;
+                }
+                await this.popularPage.sortDropdownButton.waitFor({
+                    state: 'visible',
+                    timeout: 12000
+                });
+            }
+            await this.popularPage.sortDropdownButton.evaluate(el => {
+                el.scrollIntoView({ behavior: 'instant', block: 'center' });
             });
-            await this.popularPage.sortDropdownButton.scrollIntoViewIfNeeded().catch(() => {});
-            await this.popularPage.sortDropdownButton.click({ force: true, timeout: 10000 });
+            await this.popularPage.sortDropdownButton.click({ timeout: 10000 });
 
             optionVisible = await option
                 .waitFor({ state: 'visible', timeout: 5000 })
@@ -209,13 +233,17 @@ class PopularHealthCheckupPackagesActions {
             await option.waitFor({ state: 'visible', timeout: 10000 });
         }
 
+        await option.evaluate(el => {
+            el.scrollIntoView({ behavior: 'instant', block: 'center' });
+        }).catch(() => {});
+
         await Promise.all([
             this.page.waitForResponse(
                 res => res.url().includes('api.apollo247.com') &&
                     (res.request().postData() || '').includes('GetDiagnosticsListingData'),
                 { timeout: 10000 }
             ).catch(() => {}),
-            option.click({ force: true, timeout: 10000 })
+            option.click({ timeout: 10000 })
         ]);
 
         await this.popularPage.listingCards.first().waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
@@ -288,7 +316,7 @@ class PopularHealthCheckupPackagesActions {
             const label = this.popularPage.getSidebarFilterLabel(filterName);
             await checkbox.waitFor({ state: 'attached', timeout: 15000 });
             await this.dismissCallbackModalIfPresent();
-            await label.scrollIntoViewIfNeeded().catch(() => {});
+            await label.evaluate(el => el.scrollIntoView({ behavior: 'instant', block: 'center' })).catch(() => {});
 
             await Promise.all([
                 this.page.waitForResponse(
@@ -296,7 +324,7 @@ class PopularHealthCheckupPackagesActions {
                         (res.request().postData() || '').includes('GetDiagnosticsListingData'),
                     { timeout: 8000 }
                 ).catch(() => {}),
-                label.click()
+                label.click({ force: true })
             ]);
 
             let checkedOk = await checkbox.isChecked().catch(() => false);

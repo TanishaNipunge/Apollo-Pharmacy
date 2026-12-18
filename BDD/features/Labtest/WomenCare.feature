@@ -9,7 +9,7 @@ Feature: Women Care Lab Tests
     Then Women Care heading should display with count 5
     And Women Care View All link should be visible and clickable
 
-  @TC_63 @navigation @positive
+  @TC_63 @navigation @positive 
   Scenario: Verify PCOD Screening opens listing with 9 items
     When User clicks PCOD Screening tile under Women Care
     Then User should navigate to PCOD Screening listing page
@@ -24,7 +24,7 @@ Feature: Women Care Lab Tests
   Scenario: Verify clicking Add button for FSH LH and Prolactin Serum test
     When User opens PCOD Screening listing page
     And User adds FSH LH and Prolactin Serum test to cart
-    Then Add button for FSH LH and Prolactin Serum should be clickable
+    Then Add button for FSH LH and Prolactin Serum should be clickable 
 
   @TC_67 @datatable @positive
   Scenario: Verify Top Deals and Lipid Profile Test filters isolate comprehensive PCOD packages
