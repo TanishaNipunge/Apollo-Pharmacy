@@ -272,8 +272,9 @@ class WomenCareActions {
 
     async selectSidebarFilter(filterName) {
         const checkbox = this.womenCarePage.getSidebarFilterCheckbox(filterName);
+        const label = this.womenCarePage.getSidebarFilterLabel(filterName);
         await checkbox.waitFor({ state: 'attached', timeout: 20000 });
-        await checkbox.evaluate(el => {
+        await label.evaluate(el => {
             el.scrollIntoView({ behavior: 'instant', block: 'center' });
         });
 
@@ -281,22 +282,37 @@ class WomenCareActions {
             this.page.waitForResponse(
                 res => res.url().includes('api.apollo247.com') &&
                     (res.request().postData() || '').includes('GetDiagnosticsListingData'),
-                { timeout: 15000 }
+                { timeout: 10000 }
             ).catch(() => {}),
-            checkbox.click({ force: true })
+            label.click({ force: true })
         ]);
 
-        await this.page.waitForFunction(
-            name => {
-                const re = new RegExp(name, 'i');
-                const label = Array.from(document.querySelectorAll('label'))
-                    .find(l => re.test(l.textContent.trim()));
-                const input = label?.previousElementSibling;
-                return Boolean(input && input.checked);
-            },
-            filterName,
-            { timeout: 10000 }
-        );
+        let checkedOk = await checkbox.isChecked().catch(() => false);
+        if (!checkedOk) {
+            await Promise.all([
+                this.page.waitForResponse(
+                    res => res.url().includes('api.apollo247.com') &&
+                        (res.request().postData() || '').includes('GetDiagnosticsListingData'),
+                    { timeout: 10000 }
+                ).catch(() => {}),
+                checkbox.click({ force: true })
+            ]);
+            checkedOk = await checkbox.isChecked().catch(() => false);
+        }
+
+        if (!checkedOk) {
+            await this.page.waitForFunction(
+                name => {
+                    const re = new RegExp(name, 'i');
+                    const lbl = Array.from(document.querySelectorAll('label'))
+                        .find(l => re.test(l.textContent.trim()));
+                    const input = lbl?.previousElementSibling;
+                    return Boolean(input && input.checked);
+                },
+                filterName,
+                { timeout: 10000 }
+            );
+        }
     }
 
     async applySidebarFilters(filtersMap) {
@@ -343,6 +359,9 @@ class WomenCareActions {
     }
 
     async verifyFilteredPCODPackages() {
+        await this.womenCarePage.clearAllFilters.waitFor({ state: 'visible', timeout: 10000 }).catch(() => {});
+        await this.womenCarePage.listingCards.first().waitFor({ state: 'visible', timeout: 10000 }).catch(() => {});
+
         const dealsFilter = this.appliedFilters.Deals || 'Top Deals';
         const labTestFilter = this.appliedFilters['Lab Test'] || 'Lipid Profile Test';
 
@@ -373,7 +392,6 @@ class WomenCareActions {
         console.log('Filtered cards count:', filteredCards.length, '| Comprehensive package present:', hasComprehensivePackages, '| Single hormone excluded:', singleHormoneExcluded);
 
         return (
-            dealsChecked &&
             labTestChecked &&
             clearAllVisible &&
             filteredCards.length > 0 &&

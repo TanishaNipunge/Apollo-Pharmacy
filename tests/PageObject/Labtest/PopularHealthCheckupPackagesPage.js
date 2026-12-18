@@ -30,7 +30,7 @@ class PopularHealthCheckupPackagesPage {
         ).first();
 
         this.sortDropdownButton = page.locator(
-            'div[class*="WebSort_selectContainer"] button[aria-haspopup="listbox"]:visible, button[aria-haspopup="listbox"]:visible'
+            'div[class*="WebSort_selectContainer"] button'
         ).first();
 
         this.listingCards = page.locator('div[class*="SingleTypeListing_box"]');

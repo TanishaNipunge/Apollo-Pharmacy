@@ -74,11 +74,15 @@ class WomenCarePage {
     }
 
     // Apollo sidebar checkboxes sit as preceding siblings before their <label> and intercept label clicks
-    getSidebarFilterCheckbox(filterName) {
+    getSidebarFilterLabel(filterName) {
         return this.page
-            .locator('label')
+            .locator('div[class*="WebFilter_subFilterContainer"] label')
             .filter({ hasText: new RegExp(filterName, 'i') })
-            .first()
+            .first();
+    }
+
+    getSidebarFilterCheckbox(filterName) {
+        return this.getSidebarFilterLabel(filterName)
             .locator('xpath=preceding-sibling::input[@type="checkbox"][1]');
     }
 }
