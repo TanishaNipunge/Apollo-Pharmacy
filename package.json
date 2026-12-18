@@ -25,6 +25,7 @@
     "test:tc04": "npx cucumber-js --tags @TC_04",
     "test:tc05": "npx cucumber-js --tags @TC_05",
     "test:tc06": "npx cucumber-js --tags @TC_06",
+    "test:tc06:excel": "npx cucumber-js --tags @TC_06_Excel",
     "test:tc07": "npx cucumber-js --tags @TC_07",
     "test:corporate": "npx cucumber-js --tags @CorporateLogin",
     "test:corp:tc08": "npx cucumber-js --tags @Corp_TC_08",

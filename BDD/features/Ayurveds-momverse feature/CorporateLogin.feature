@@ -43,8 +43,7 @@ Feature: Corporate Account Login Drawer and Empty Cart
   @Corp_TC_12 @Corp_TC_05_Excel @DataDriven
   Scenario: Validate Emp/Rtd ID dataset using Excel sheet
     Given I open the Login to your corporate account drawer
-    
-When I validate Emp-Rtd ID dataset from Excel "tests/TestData/CorporateData/CorporateLogin_TestData.xlsx" sheet "Corporate_EmpId_Data"
+    When I validate Emp-Rtd ID dataset from Excel "tests/TestData/CorporateData/CorporateLogin_TestData.xlsx" sheet "Corporate_EmpId_Data"
 
 
   @Corp_TC_13 @Corp_TC_05_Json @DataDriven

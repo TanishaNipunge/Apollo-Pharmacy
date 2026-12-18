@@ -45,6 +45,17 @@ Feature: Ayurveda Storefront Browsing as a Guest
       | 411004  |
       | 400001  |
 
+  @TC_06_Excel @DataDriven @Positive
+  Scenario Outline: Change the delivery location using multi-sheet Excel data
+    Given I am browsing Apollo Pharmacy as a guest on the homepage
+    When I enter and select the delivery pincode from Excel sheet "<sheet>" row <row> column "<column>"
+    Then the header should show the Excel pincode as my delivery location without asking me to log in
+
+    Examples:
+      | sheet         | row | column  |
+      | PunePincodes  | 1   | Pincode |
+      | MetroPincodes | 1   | 2       |
+
   @TC_07 @Negative @Parameterized
   Scenario Outline: Block invalid delivery pincodes
     Given I am browsing Apollo Pharmacy as a guest on the homepage
