@@ -16,3 +16,4 @@ allure-report/
 # Environment & Logs
 .env
 debug.log
+~$*

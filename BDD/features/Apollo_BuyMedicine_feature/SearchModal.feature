@@ -59,3 +59,15 @@ Feature: Medicine Search Bar and Autocomplete
       | input_type |
       | empty      |
       | spaces     |
+
+  @TC_Excel_Search @DataDriven @Excel @Positive
+  Scenario Outline: Verify medicine search using multi-sheet Excel sheet name, row, and column
+    When the user searches for medicine query from Excel "BuyMedicine_Search_MultiSheet.xlsx" sheet "<sheet_name>" row <row_num> column <query_col>
+    Then search results should match expected keyword from Excel "BuyMedicine_Search_MultiSheet.xlsx" sheet "<sheet_name>" row <row_num> column <expected_col>
+
+    Examples:
+
+      | sheet_name    | row_num | query_col | expected_col |
+      | BrandSearch   | 1       | 2         | 3            |
+      | GenericSearch | 1       | 2         | 3            |
+      | SymptomSearch | 1       | 2         | 3            |

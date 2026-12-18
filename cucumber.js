@@ -47,6 +47,7 @@ const testCaseLocations = {
   TC_19: 'SearchModal.feature:25',
   TC_20: 'SearchModal.feature:60',
   TC_21: 'SearchModal.feature:61',
+  TC_Excel_Search: 'SearchModal.feature:64',
 
   // Scenario 3: Promotional Banners & Shop By Brand
   TC_32: 'Scenario3_BannersAndBrands.feature:8',

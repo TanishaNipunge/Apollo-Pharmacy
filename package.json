@@ -73,6 +73,8 @@
     "test:json": "node generateReport.js --run -p Json",
     "test:csv": "node generateReport.js --run -p Csv",
     "test:excel": "node generateReport.js --run -p Excel",
+    "test:excel:search": "node generateReport.js --run -p TC_Excel_Search",
+    
     "test:data-driven": "node generateReport.js --run -p DataDriven",
     "test:positive": "node generateReport.js --run -p Positive",
     "test:negative": "node generateReport.js --run -p Negative",
