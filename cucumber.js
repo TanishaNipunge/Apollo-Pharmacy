@@ -211,5 +211,29 @@ module.exports = {
     ...baseConfig,
     paths: ['BDD/features/Labtest/WomenCare.feature'],
   },
+  ApolloSprint: {
+    ...baseConfig,
+    paths: ['BDD/features/Apollo_Sprint_feature/**/*.feature'],
+  },
+  ME_Scenario1: {
+    ...baseConfig,
+    paths: ['BDD/features/Apollo_Sprint_feature/ME_Scenario1_CreditCardOverview.feature'],
+  },
+  ME_Scenario2: {
+    ...baseConfig,
+    paths: ['BDD/features/Apollo_Sprint_feature/ME_Scenario2_HealthDevices.feature'],
+  },
+  ME_Scenario3: {
+    ...baseConfig,
+    paths: ['BDD/features/Apollo_Sprint_feature/ME_Scenario3_HomeEssentials.feature'],
+  },
+  ME_Scenario4: {
+    ...baseConfig,
+    paths: ['BDD/features/Apollo_Sprint_feature/ME_Scenario4_HealthCondition.feature'],
+  },
+  ME_Scenario5: {
+    ...baseConfig,
+    paths: ['BDD/features/Apollo_Sprint_feature/ME_Scenario5_HealthInsurance.feature'],
+  },
   ...testCaseProfiles,
 };

@@ -1,0 +1,8 @@
+{
+  "subCategories": ["BP Monitors", "Glucometers & Test Strips"],
+  "sortOptions": ["Price: Low to high", "Price: High to Low"],
+  "negative": {
+    "invalidQuery": "zzzzzzzznotfound",
+    "invalidSlug": "/health-devices/invalid-device-slug-999"
+  }
+}

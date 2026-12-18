@@ -1,0 +1,8 @@
+{
+  "subCategories": ["Room Freshners", "Cleaning Essentials"],
+  "sortOptions": ["Price: Low to high", "Better Discount"],
+  "negative": {
+    "invalidQuery": "invalidhomeitem_99999",
+    "invalidSlug": "/home-essentials/non-existent-item-000"
+  }
+}

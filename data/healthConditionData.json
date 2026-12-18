@@ -1,0 +1,8 @@
+{
+  "conditions": ["Diabetes Care", "Cardiac Care", "Stomach Care"],
+  "sortOptions": ["Price: Low to high", "Relevance"],
+  "negative": {
+    "invalidQuery": "invalidcondition_99999",
+    "invalidSlug": "/health-condition/invalid-condition-slug-999"
+  }
+}

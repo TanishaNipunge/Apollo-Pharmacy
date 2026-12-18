@@ -1,0 +1,13 @@
+{
+  "genders": ["Male", "Female"],
+  "topUp": {
+    "coverages": ["50 Lakh", "1 Crore"],
+    "deductibles": ["5 lakh", "10 lakh"]
+  },
+  "negative": {
+    "maxHealthChildren": 4,
+    "maxTopUpAdults": 2,
+    "maxTopUpChildren": 2,
+    "invalidSlug": "/health-insurance/invalid-plan-slug-999"
+  }
+}

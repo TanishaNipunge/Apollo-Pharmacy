@@ -1,0 +1,11 @@
+{
+  "monthlySpendSets": [
+    { "spend1": 5000, "spend2": 2000, "spend3": 3000 },
+    { "spend1": 15000, "spend2": 5000, "spend3": 10000 },
+    { "spend1": 30000, "spend2": 15000, "spend3": 20000 }
+  ],
+  "lowSpendValues": [0, 1000, 2000],
+  "invalidSpendValues": [-2000, "test"],
+  "invalidAnchor": "#unknown-tab"
+}
+
