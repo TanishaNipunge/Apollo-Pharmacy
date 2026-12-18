@@ -1,0 +1,18 @@
+[
+    {
+        "category": "Pregnancy Tests",
+        "expectedSlug": "pregnancy"
+    },
+    {
+        "category": "Iron Studies",
+        "expectedSlug": "iron-studies"
+    },
+    {
+        "category": "Blood Studies",
+        "expectedSlug": "blood-studies"
+    },
+    {
+        "category": "Vitamin",
+        "expectedSlug": "vitamin"
+    }
+]

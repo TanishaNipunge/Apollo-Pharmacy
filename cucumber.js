@@ -187,5 +187,29 @@ module.exports = {
     ...baseConfig,
     worldParameters: { browser: 'webkit' },
   },
+  Labtest: {
+    ...baseConfig,
+    paths: ['BDD/features/Labtest/**/*.feature'],
+  },
+  DoctorCreatedHealthChecks: {
+    ...baseConfig,
+    paths: ['BDD/features/Labtest/DoctorCreatedHealthChecks.feature'],
+  },
+  LabTests: {
+    ...baseConfig,
+    paths: ['BDD/features/Labtest/LabTests.feature'],
+  },
+  PopularHealthCheckupPackages: {
+    ...baseConfig,
+    paths: ['BDD/features/Labtest/PopularHealthCheckupPackages.feature'],
+  },
+  TopBookedTests: {
+    ...baseConfig,
+    paths: ['BDD/features/Labtest/TopBookedTests.feature'],
+  },
+  WomenCare: {
+    ...baseConfig,
+    paths: ['BDD/features/Labtest/WomenCare.feature'],
+  },
   ...testCaseProfiles,
 };
