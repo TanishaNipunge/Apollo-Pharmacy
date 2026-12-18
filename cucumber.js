@@ -5,6 +5,7 @@ const SHARED_REQUIRE = [
   'BDD/Hooks/**/*.js',
   'BDD/StepDefinitions/**/*.js',
   'BDD/StepDefinition/**/*.js',
+  'BDD/StepDefination/**/*.js',
 ];
 
 const SHARED_FORMAT = [
@@ -234,6 +235,37 @@ module.exports = {
   ME_Scenario5: {
     ...baseConfig,
     paths: ['BDD/features/Apollo_Sprint_feature/ME_Scenario5_HealthInsurance.feature'],
+  },
+  FindDoctor: {
+    ...baseConfig,
+    paths: ['BDD/features/*.feature'],
+  },
+  FindDoctorSearch: {
+    ...baseConfig,
+    paths: ['BDD/features/findDoctor3Steps.feature'],
+  },
+  DermatologistListing: {
+    ...baseConfig,
+    paths: ['BDD/features/dermatologistListing.feature'],
+  },
+  CardiologistConsult: {
+    ...baseConfig,
+    paths: ['BDD/features/cardiologistConsult.feature'],
+  },
+  GastroenterologistConsult: {
+    ...baseConfig,
+    paths: ['BDD/features/gastroenterologistConsult.feature'],
+  },
+  DentistConsult: {
+    ...baseConfig,
+    paths: ['BDD/features/dentistConsult.feature'],
+  },
+  runner: {
+    paths: ['BDD/features/*.feature'],
+    require: ['BDD/Hooks/**/*.js', 'BDD/StepDefination/**/*.js'],
+    formatOptions: {
+      snippetInterface: 'async-await',
+    },
   },
   ...testCaseProfiles,
 };

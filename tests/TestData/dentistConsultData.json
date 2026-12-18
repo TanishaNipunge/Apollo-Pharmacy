@@ -1,0 +1,46 @@
+[
+  {
+    "test_case": "TC_01",
+    "sub_speciality": "Child Specialist"
+  },
+  {
+    "test_case": "TC_01",
+    "sub_speciality": "Dentist"
+  },
+  {
+    "test_case": "TC_01",
+    "sub_speciality": "Endodontics"
+  },
+  {
+    "test_case": "TC_02",
+    "doctor_name": "Dr. Ivy Ghosh"
+  },
+  {
+    "test_case": "TC_03",
+    "doctor_name": "Dr. Ivy Ghosh"
+  },
+  {
+    "test_case": "TC_03",
+    "doctor_name": "Dr. Bristi Nath"
+  },
+  {
+    "test_case": "TC_04",
+    "payload": "<script>alert(1)</script>"
+  },
+  {
+    "test_case": "TC_04",
+    "payload": "' OR 1=1 --"
+  },
+  {
+    "test_case": "TC_05",
+    "fee_range": "100-500"
+  },
+  {
+    "test_case": "TC_05",
+    "fee_range": "500-1000"
+  },
+  {
+    "test_case": "TC_05",
+    "fee_range": "1000+"
+  }
+]

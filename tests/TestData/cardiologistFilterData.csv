@@ -1,0 +1,7 @@
+filterType,filterValue,expectedResult
+experience,0-5 years,heart doctors with 0-5 years appear
+experience,6-10 years,heart doctors with 6-10 years appear
+experience,11-16 years,heart doctors with 11-16 years appear
+language,English,heart doctors who speak English appear
+language,Hindi,heart doctors who speak Hindi appear
+language,Telugu,heart doctors who speak Telugu appear

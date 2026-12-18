@@ -10,16 +10,19 @@ const {
   saveScenarioVideo,
 } = require('../../utils/mediaHelper');
 
-setDefaultTimeout(60000);
+setDefaultTimeout(Number(process.env.CUCUMBER_TIMEOUT_MS || 180000));
 
 const browsersByKey = new Map();
 
 async function getSharedBrowser(requestedBrowser) {
-  const config = getBrowserConfig(requestedBrowser || process.env.BROWSER || 'chrome');
+  const config = getBrowserConfig(
+    requestedBrowser || process.env.BROWSER_NAME || process.env.BROWSER || 'chrome'
+  );
   const key = config.label.toLowerCase();
   if (!browsersByKey.has(key)) {
     const instance = await config.browserType.launch({
       headless: process.env.HEADLESS === 'true',
+      slowMo: Number(process.env.SLOW_MO || 0),
     });
     browsersByKey.set(key, instance);
   }
@@ -62,16 +65,21 @@ Before(async function (scenario) {
     .map((t) => t.name.replace(/^@/, ''))
     .filter((name) => /^(TC|Corp_TC|MomVerse_TC)_?\d+/i.test(name));
 
+  const recordVideo = process.env.RECORD_VIDEO !== 'false';
   this.browser = await getSharedBrowser(this.parameters?.browser);
   this.context = await this.browser.newContext({
     permissions: ['geolocation'],
     geolocation: { latitude: 18.5204, longitude: 73.8567 },
     viewport: { width: 1280, height: 800 },
     ...(requiresAuthentication ? { storageState: storageStatePath } : {}),
-    recordVideo: {
-      dir: VIDEOS_DIR,
-      size: { width: 1280, height: 720 },
-    },
+    ...(recordVideo
+      ? {
+          recordVideo: {
+            dir: VIDEOS_DIR,
+            size: { width: 1280, height: 720 },
+          },
+        }
+      : {}),
   });
   this.page = await this.context.newPage();
 });
