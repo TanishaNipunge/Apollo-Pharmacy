@@ -1,8 +1,8 @@
 const fs = require('fs');
 const path = require('path');
-const { readDoctorSearchData } = require('../../tests/testData/datareader');
+const { readDoctorSearchData } = require('../../tests/TestData/datareader');
 
-const testDataDirectory = path.resolve(__dirname, '../../tests/testData');
+const testDataDirectory = path.resolve(__dirname, '../../tests/TestData');
 
 function loadSearchDataset(source) {
   if (source === 'JSON') {

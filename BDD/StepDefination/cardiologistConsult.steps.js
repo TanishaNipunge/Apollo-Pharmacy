@@ -1,6 +1,6 @@
 const { Given, When, Then } = require('@cucumber/cucumber');
 const CardiologistAction = require('../../tests/PageAction/CardiologistAction');
-const { loadCardiologistFilterData } = require('../../tests/testData/readCardiologistData');
+const { loadCardiologistFilterData } = require('../../tests/TestData/readCardiologistData');
 
 Given('user is on cardiologists page', async function () {
   this.cardio = new CardiologistAction(this.page);

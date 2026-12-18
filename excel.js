@@ -89,7 +89,7 @@ function writeWorkbook(testCases, fileName) {
         XLSX.utils.book_append_sheet(workbook, worksheet, testCase.name);
     }
 
-    const outputPath = path.join(__dirname, 'testData', fileName);
+    const outputPath = path.join(__dirname, 'tests', 'TestData', fileName);
     XLSX.writeFile(workbook, outputPath);
     console.log(`Excel data created at ${outputPath}`);
 }
